@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SamaBiblio – Livres</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand"><span class="brand-mark">📚</span>SamaBiblio</div>
+  <nav>
+    <a href="index.html">Tableau de bord</a>
+    <a href="livres.html" class="active">Livres</a>
+    <a href="etudiants.html">Étudiants</a>
+    <a href="emprunts.html">Emprunts</a>
+  </nav>
+  <p class="sidebar-footer">Gestion de bibliothèque</p>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div>
+      <h1>Gestion des livres</h1>
+      <p>Consultez et ajoutez les livres de la bibliothèque.</p>
+    </div>
+    <div class="user"><span class="avatar">AD</span>Administrateur</div>
+  </header>
+
+  <section class="content-card">
+    <h2>Ajouter un livre</h2>
+    <form id="formLivre" class="form-grid">
+      <input type="text" id="titre" placeholder="Titre du livre" aria-label="Titre du livre" required>
+      <input type="text" id="auteur" placeholder="Auteur" aria-label="Auteur" required>
+      <input type="text" id="isbn" placeholder="ISBN" aria-label="ISBN" required>
+      <button type="submit">Ajouter le livre</button>
+    </form>
+  </section>
+
+  <section class="content-card">
+    <div class="card-head">
+      <h2>Liste des livres <span class="count" id="compteLivres"></span></h2>
+      <input class="search" id="recherche" type="search" placeholder="Rechercher un titre, un auteur…" aria-label="Rechercher un livre">
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Titre</th><th>Auteur</th><th>ISBN</th><th>Disponibilité</th></tr>
+        </thead>
+        <tbody id="tableLivres"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="livres.js"></script>
+</body>
+</html>

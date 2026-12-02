@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SamaBiblio – Étudiants</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand"><span class="brand-mark">📚</span>SamaBiblio</div>
+  <nav>
+    <a href="index.html">Tableau de bord</a>
+    <a href="livres.html">Livres</a>
+    <a href="etudiants.html" class="active">Étudiants</a>
+    <a href="emprunts.html">Emprunts</a>
+  </nav>
+  <p class="sidebar-footer">Gestion de bibliothèque</p>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div>
+      <h1>Gestion des étudiants</h1>
+      <p>Inscription et suivi des étudiants.</p>
+    </div>
+    <div class="user"><span class="avatar">AD</span>Administrateur</div>
+  </header>
+
+  <section class="content-card">
+    <h2>Inscrire un étudiant</h2>
+    <form id="formEtudiant" class="form-grid">
+      <input type="text" id="numero" placeholder="Numéro étudiant" aria-label="Numéro étudiant" required>
+      <input type="text" id="nom" placeholder="Nom" aria-label="Nom" required>
+      <input type="text" id="prenom" placeholder="Prénom" aria-label="Prénom" required>
+      <button type="submit">Inscrire l’étudiant</button>
+    </form>
+  </section>
+
+  <section class="content-card">
+    <div class="card-head">
+      <h2>Liste des étudiants <span class="count" id="compteEtudiants"></span></h2>
+      <input class="search" id="recherche" type="search" placeholder="Rechercher un nom ou un numéro…" aria-label="Rechercher un étudiant">
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Numéro</th><th>Nom</th><th>Prénom</th></tr>
+        </thead>
+        <tbody id="tableEtudiants"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="etudiants.js"></script>
+</body>
+</html>

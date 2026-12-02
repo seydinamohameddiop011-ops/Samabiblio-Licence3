@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SamaBiblio – Emprunts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand"><span class="brand-mark">📚</span>SamaBiblio</div>
+  <nav>
+    <a href="index.html">Tableau de bord</a>
+    <a href="livres.html">Livres</a>
+    <a href="etudiants.html">Étudiants</a>
+    <a href="emprunts.html" class="active">Emprunts</a>
+  </nav>
+  <p class="sidebar-footer">Gestion de bibliothèque</p>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div>
+      <h1>Gestion des emprunts</h1>
+      <p>Enregistrer et suivre les emprunts de livres.</p>
+    </div>
+    <div class="user"><span class="avatar">AD</span>Administrateur</div>
+  </header>
+
+  <section class="content-card">
+    <h2>Nouvel emprunt</h2>
+    <form id="formEmprunt" class="form-grid form-2">
+      <input type="text" id="numeroEtudiant" list="listeNumeros" placeholder="Numéro étudiant" aria-label="Numéro étudiant" autocomplete="off" required>
+      <input type="text" id="isbnLivre" list="listeIsbn" placeholder="ISBN du livre" aria-label="ISBN du livre" autocomplete="off" required>
+      <button type="submit">Enregistrer l’emprunt</button>
+    </form>
+    <datalist id="listeNumeros"></datalist>
+    <datalist id="listeIsbn"></datalist>
+  </section>
+
+  <section class="content-card">
+    <div class="card-head">
+      <h2>Liste des emprunts <span class="count" id="compteEmprunts"></span></h2>
+      <input class="search" id="recherche" type="search" placeholder="Rechercher un étudiant ou un livre…" aria-label="Rechercher un emprunt">
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Étudiant</th><th>Livre</th><th>Date d’emprunt</th><th>Statut</th><th>Action</th></tr>
+        </thead>
+        <tbody id="tableEmprunts"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="emprunts.js"></script>
+</body>
+</html>
